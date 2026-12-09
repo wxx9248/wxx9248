@@ -32,7 +32,7 @@ jobs:
         with:
           persist-credentials: false
       # Python from .python-version, with the packages in uv.lock.
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.2
 
       - name: Render activity graph
         env:
@@ -40,7 +40,7 @@ jobs:
         run: uv run scripts/activity_graph.py "${{ github.repository_owner }}" dist/activity-graph.svg 31
 
       - name: Publish to output branch
-        uses: crazy-max/ghaction-github-pages@v5.0.0
+        uses: crazy-max/ghaction-github-pages@v5.1.0
         with:
           target_branch: output
           build_dir: dist
